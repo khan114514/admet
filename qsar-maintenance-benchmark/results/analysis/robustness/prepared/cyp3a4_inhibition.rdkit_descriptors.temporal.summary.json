@@ -1,0 +1,128 @@
+{
+  "input_path": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\data\\raw\\chembl36\\endpoints\\cyp3a4_inhibition.csv",
+  "output_path": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\analysis\\robustness\\prepared\\cyp3a4_inhibition.rdkit_descriptors.temporal.tsv",
+  "num_rows": 4516,
+  "endpoint": "cyp3a4_inhibition",
+  "target_type": "classification",
+  "feature_method": "rdkit_descriptors",
+  "num_features": 20,
+  "window_summary": [
+    {
+      "window_id": "t0",
+      "window_index": 0,
+      "years": [
+        1992,
+        1993,
+        1998,
+        1999,
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007
+      ],
+      "num_rows": 525,
+      "num_train_rows": 420,
+      "num_test_rows": 105
+    },
+    {
+      "window_id": "t1",
+      "window_index": 1,
+      "years": [
+        2008,
+        2009
+      ],
+      "num_rows": 558,
+      "num_train_rows": 446,
+      "num_test_rows": 112
+    },
+    {
+      "window_id": "t2",
+      "window_index": 2,
+      "years": [
+        2010,
+        2011
+      ],
+      "num_rows": 523,
+      "num_train_rows": 418,
+      "num_test_rows": 105
+    },
+    {
+      "window_id": "t3",
+      "window_index": 3,
+      "years": [
+        2012,
+        2013
+      ],
+      "num_rows": 695,
+      "num_train_rows": 556,
+      "num_test_rows": 139
+    },
+    {
+      "window_id": "t4",
+      "window_index": 4,
+      "years": [
+        2014,
+        2015
+      ],
+      "num_rows": 723,
+      "num_train_rows": 578,
+      "num_test_rows": 145
+    },
+    {
+      "window_id": "t5",
+      "window_index": 5,
+      "years": [
+        2016,
+        2017
+      ],
+      "num_rows": 423,
+      "num_train_rows": 338,
+      "num_test_rows": 85
+    },
+    {
+      "window_id": "t6",
+      "window_index": 6,
+      "years": [
+        2018,
+        2019
+      ],
+      "num_rows": 380,
+      "num_train_rows": 304,
+      "num_test_rows": 76
+    },
+    {
+      "window_id": "t7",
+      "window_index": 7,
+      "years": [
+        2020,
+        2021
+      ],
+      "num_rows": 274,
+      "num_train_rows": 219,
+      "num_test_rows": 55
+    },
+    {
+      "window_id": "t8",
+      "window_index": 8,
+      "years": [
+        2022
+      ],
+      "num_rows": 149,
+      "num_train_rows": 119,
+      "num_test_rows": 30
+    }
+  ],
+  "holdout_years": [
+    2023,
+    2024
+  ],
+  "holdout_rows": 266,
+  "label_distribution": {
+    "1": 3808,
+    "0": 708
+  }
+}

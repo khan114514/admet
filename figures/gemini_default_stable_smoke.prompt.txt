@@ -1,0 +1,1 @@
+Create a simple white-background academic block diagram with three labeled boxes: Input, Memory, Output. Connect them with clean arrows. Flat vector style, readable text.

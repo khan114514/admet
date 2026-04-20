@@ -1,0 +1,5 @@
+mean	ci_low	ci_high	left_strategy	right_strategy	metric	num_endpoints
+0.00860846966192938	-0.0079863094674721	0.02399601145722105	chemotype_coverage_replay_30	scaffold_replay_30	mean_fp_roc_auc	8
+0.017336127441156132	0.003368431180632368	0.03459636272961997	chemotype_coverage_replay_30	random_replay_30	mean_fp_roc_auc	8
+-0.0008881986246841236	-0.015592000582940455	0.013009559799931505	chemotype_coverage_replay_30	scaffold_replay_30	mean_ood_roc_auc	8
+0.004543778575112387	-0.05037066707889836	0.054965472980259715	ensemble	full_retrain	mean_ood_roc_auc	8

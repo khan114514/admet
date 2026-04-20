@@ -1,0 +1,33 @@
+{
+  "release": "ChEMBL 36",
+  "source": {
+    "sqlite_path": "data/raw/chembl36/chembl_36/chembl_36_sqlite/chembl_36.db"
+  },
+  "global_filters": {
+    "target_type": "SINGLE PROTEIN",
+    "minimum_confidence_score": 7,
+    "standard_relation": "=",
+    "standard_units": [
+      "nM"
+    ],
+    "standard_types": [
+      "IC50",
+      "Ki",
+      "Kd",
+      "AC50",
+      "EC50",
+      "XC50",
+      "Potency"
+    ],
+    "active_threshold_nM": 3162.2776601683795,
+    "inactive_threshold_nM": 9486.832980505138,
+    "minimum_rows_after_cleaning": 300
+  },
+  "endpoints": [
+    {
+      "endpoint_id": "cyp3a4_inhibition",
+      "target_accessions": ["P08684"],
+      "target_pref_name_hint": "Cytochrome P450 3A4"
+    }
+  ]
+}

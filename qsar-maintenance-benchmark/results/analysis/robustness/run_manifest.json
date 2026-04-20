@@ -1,0 +1,65 @@
+[
+  {
+    "endpoint_id": "herg_kcnh2_inhibition",
+    "feature_method": "ecfp",
+    "learner_family": "random_forest",
+    "config_path": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\analysis\\robustness\\configs\\herg_kcnh2_inhibition.ecfp.random_forest.json",
+    "run_dir": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\runs\\20260415-212509-herg_kcnh2_inhibition_ecfp_random_forest-robustness"
+  },
+  {
+    "endpoint_id": "herg_kcnh2_inhibition",
+    "feature_method": "rdkit_descriptors",
+    "learner_family": "mlp",
+    "config_path": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\analysis\\robustness\\configs\\herg_kcnh2_inhibition.rdkit_descriptors.mlp.json",
+    "run_dir": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\runs\\20260415-212703-herg_kcnh2_inhibition_rdkit_descriptors_mlp-robustness"
+  },
+  {
+    "endpoint_id": "herg_kcnh2_inhibition",
+    "feature_method": "rdkit_descriptors",
+    "learner_family": "random_forest",
+    "config_path": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\analysis\\robustness\\configs\\herg_kcnh2_inhibition.rdkit_descriptors.random_forest.json",
+    "run_dir": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\runs\\20260415-212826-herg_kcnh2_inhibition_rdkit_descriptors_random_forest-robustness"
+  },
+  {
+    "endpoint_id": "cyp3a4_inhibition",
+    "feature_method": "ecfp",
+    "learner_family": "random_forest",
+    "config_path": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\analysis\\robustness\\configs\\cyp3a4_inhibition.ecfp.random_forest.json",
+    "run_dir": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\runs\\20260415-212951-cyp3a4_inhibition_ecfp_random_forest-robustness"
+  },
+  {
+    "endpoint_id": "cyp3a4_inhibition",
+    "feature_method": "rdkit_descriptors",
+    "learner_family": "mlp",
+    "config_path": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\analysis\\robustness\\configs\\cyp3a4_inhibition.rdkit_descriptors.mlp.json",
+    "run_dir": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\runs\\20260415-213101-cyp3a4_inhibition_rdkit_descriptors_mlp-robustness"
+  },
+  {
+    "endpoint_id": "cyp3a4_inhibition",
+    "feature_method": "rdkit_descriptors",
+    "learner_family": "random_forest",
+    "config_path": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\analysis\\robustness\\configs\\cyp3a4_inhibition.rdkit_descriptors.random_forest.json",
+    "run_dir": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\runs\\20260415-213145-cyp3a4_inhibition_rdkit_descriptors_random_forest-robustness"
+  },
+  {
+    "endpoint_id": "abcb11_bsep_inhibition",
+    "feature_method": "ecfp",
+    "learner_family": "random_forest",
+    "config_path": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\analysis\\robustness\\configs\\abcb11_bsep_inhibition.ecfp.random_forest.json",
+    "run_dir": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\runs\\20260415-213247-abcb11_bsep_inhibition_ecfp_random_forest-robustness"
+  },
+  {
+    "endpoint_id": "abcb11_bsep_inhibition",
+    "feature_method": "rdkit_descriptors",
+    "learner_family": "mlp",
+    "config_path": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\analysis\\robustness\\configs\\abcb11_bsep_inhibition.rdkit_descriptors.mlp.json",
+    "run_dir": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\runs\\20260415-213255-abcb11_bsep_inhibition_rdkit_descriptors_mlp-robustness"
+  },
+  {
+    "endpoint_id": "abcb11_bsep_inhibition",
+    "feature_method": "rdkit_descriptors",
+    "learner_family": "random_forest",
+    "config_path": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\analysis\\robustness\\configs\\abcb11_bsep_inhibition.rdkit_descriptors.random_forest.json",
+    "run_dir": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\runs\\20260415-213301-abcb11_bsep_inhibition_rdkit_descriptors_random_forest-robustness"
+  }
+]

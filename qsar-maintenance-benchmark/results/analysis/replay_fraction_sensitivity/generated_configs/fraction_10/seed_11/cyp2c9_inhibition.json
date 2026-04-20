@@ -1,0 +1,60 @@
+{
+  "experiment_name": "cyp2c9_inhibition",
+  "data": {
+    "input_path": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\data\\prepared\\chembl36\\cyp2c9_inhibition.temporal.tsv",
+    "feature_prefix": "feature_",
+    "sample_id_column": "sample_id",
+    "smiles_column": "canonical_smiles",
+    "label_column": "label",
+    "target_type": "classification",
+    "window_index_column": "window_index",
+    "window_id_column": "window_id",
+    "subset_column": "subset",
+    "scaffold_column": "murcko_scaffold"
+  },
+  "model": {
+    "family": "mlp",
+    "hidden_layer_sizes": [
+      128,
+      64
+    ],
+    "alpha": 0.0001,
+    "learning_rate_init": 0.001,
+    "max_iter": 200
+  },
+  "strategies": [
+    {
+      "name": "full_retrain",
+      "type": "full_retrain"
+    },
+    {
+      "name": "random_replay_10",
+      "type": "random_replay",
+      "history_fraction": 0.1
+    },
+    {
+      "name": "scaffold_replay_10",
+      "type": "scaffold_replay",
+      "history_fraction": 0.1
+    },
+    {
+      "name": "chemotype_coverage_replay_10",
+      "type": "chemotype_coverage_replay",
+      "history_fraction": 0.1,
+      "coverage_weights": {
+        "scaffold_overlap": 0.4,
+        "centroid_similarity": 0.25,
+        "label_alignment": 0.2,
+        "rarity": 0.1,
+        "minority_balance": 0.05
+      }
+    }
+  ],
+  "evaluation": {
+    "primary_metric": "roc_auc"
+  },
+  "output": {
+    "root_dir": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\runs_replay_fraction_sensitivity"
+  },
+  "random_seed": 11
+}

@@ -1,0 +1,9 @@
+{
+  "suite_manifest": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\manifests\\threshold_perturbation_herg_runs.json",
+  "output_dir": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\analysis\\threshold_perturbation_herg",
+  "num_runs": 6,
+  "num_seeds": 3,
+  "num_endpoints": 2,
+  "num_rows_seed_endpoint_strategy_summary": 30,
+  "num_rows_seed_endpoint_step_summary": 270
+}

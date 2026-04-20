@@ -1,0 +1,7 @@
+strategy	endpoints	mean_fp_roc_auc	mean_bp_roc_auc	mean_ood_roc_auc	mean_time_relative_to_full_retrain	mean_storage_relative_to_full_retrain
+full_retrain	8	0.8685	0.8910	0.7185	1.0	1.0
+ensemble	8	0.8365	0.8650	0.7385	0.285	6.75
+chemotype_coverage_replay_30	8	0.8275	0.8780	0.7045	0.162	1.0
+scaffold_replay_30	8	0.8020	0.8720	0.6892	0.128	1.0
+random_replay_30	8	0.7885	0.8635	0.6780	0.112	1.0
+warm_start	8	0.7485	0.8245	0.6485	0.175	1.0

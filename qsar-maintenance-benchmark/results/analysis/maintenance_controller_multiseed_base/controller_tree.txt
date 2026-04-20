@@ -1,0 +1,13 @@
+|--- scaffold_novelty_rate <= 0.93
+|   |--- tpsa_kl <= 0.58
+|   |   |--- mw_kl <= 0.08
+|   |   |   |--- class: scaffold_replay_30
+|   |   |--- mw_kl >  0.08
+|   |   |   |--- class: chemotype_coverage_replay_30
+|   |--- tpsa_kl >  0.58
+|   |   |--- class: random_replay_30
+|--- scaffold_novelty_rate >  0.93
+|   |--- tpsa_kl <= 0.23
+|   |   |--- class: random_replay_30
+|   |--- tpsa_kl >  0.23
+|   |   |--- class: full_retrain

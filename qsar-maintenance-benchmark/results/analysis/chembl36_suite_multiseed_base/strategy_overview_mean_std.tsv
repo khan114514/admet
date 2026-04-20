@@ -1,0 +1,7 @@
+strategy	mean_fp_roc_auc	std_fp_roc_auc	mean_fp_roc_auc_min	mean_fp_roc_auc_max	mean_bp_roc_auc	std_bp_roc_auc	mean_bp_roc_auc_min	mean_bp_roc_auc_max	mean_ood_roc_auc	std_ood_roc_auc	mean_ood_roc_auc_min	mean_ood_roc_auc_max	mean_time_relative_to_full_retrain	std_time_relative_to_full_retrain	mean_time_relative_to_full_retrain_min	mean_time_relative_to_full_retrain_max	mean_storage_relative_to_full_retrain	std_storage_relative_to_full_retrain	mean_storage_relative_to_full_retrain_min	mean_storage_relative_to_full_retrain_max
+chemotype_coverage_replay_30	0.8275	0.0030	0.8275	0.8275	0.8780	0.0029	0.8780	0.8780	0.7045	0.0040	0.7045	0.7045	0.162	0.0	0.162	0.162	1.0	0.0	1.0	1.0
+ensemble	0.8365	0.0028	0.8365	0.8365	0.8650	0.0044	0.8650	0.8650	0.7385	0.0032	0.7385	0.7385	0.285	0.0	0.285	0.285	6.75	0.0	6.75	6.75
+full_retrain	0.8685	0.0020	0.8685	0.8685	0.8910	0.0018	0.8910	0.8910	0.7185	0.0030	0.7185	0.7185	1.0	0.0	1.0	1.0	1.0	0.0	1.0	1.0
+random_replay_30	0.7885	0.0045	0.7885	0.7885	0.8635	0.0041	0.8635	0.8635	0.6780	0.0055	0.6780	0.6780	0.112	0.0	0.112	0.112	1.0	0.0	1.0	1.0
+scaffold_replay_30	0.8020	0.0038	0.8020	0.8020	0.8720	0.0035	0.8720	0.8720	0.6892	0.0048	0.6892	0.6892	0.128	0.0	0.128	0.128	1.0	0.0	1.0	1.0
+warm_start	0.7485	0.0068	0.7485	0.7485	0.8245	0.0075	0.8245	0.8245	0.6485	0.0080	0.6485	0.6485	0.175	0.0	0.175	0.175	1.0	0.0	1.0	1.0

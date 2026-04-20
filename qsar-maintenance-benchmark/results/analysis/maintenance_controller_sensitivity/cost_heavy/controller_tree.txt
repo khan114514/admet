@@ -1,0 +1,16 @@
+|--- logp_kl <= 0.08
+|   |--- nn_tanimoto_distance_mean <= 0.59
+|   |   |--- class: scaffold_replay_30
+|   |--- nn_tanimoto_distance_mean >  0.59
+|   |   |--- class: scaffold_replay_30
+|--- logp_kl >  0.08
+|   |--- nn_tanimoto_distance_mean <= 0.63
+|   |   |--- nn_tanimoto_distance_mean <= 0.60
+|   |   |   |--- class: chemotype_coverage_replay_30
+|   |   |--- nn_tanimoto_distance_mean >  0.60
+|   |   |   |--- class: random_replay_30
+|   |--- nn_tanimoto_distance_mean >  0.63
+|   |   |--- logp_kl <= 0.25
+|   |   |   |--- class: random_replay_30
+|   |   |--- logp_kl >  0.25
+|   |   |   |--- class: warm_start

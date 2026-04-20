@@ -1,0 +1,78 @@
+{
+  "experiment_name": "herg_kcnh2_inhibition_torch_lwf_pilot",
+  "data": {
+    "input_path": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\data\\prepared\\chembl36\\herg_kcnh2_inhibition.temporal.tsv",
+    "feature_prefix": "feature_",
+    "sample_id_column": "sample_id",
+    "smiles_column": "canonical_smiles",
+    "label_column": "label",
+    "target_type": "classification",
+    "window_index_column": "window_index",
+    "window_id_column": "window_id",
+    "subset_column": "subset",
+    "scaffold_column": "murcko_scaffold"
+  },
+  "model": {
+    "family": "torch_mlp",
+    "hidden_layer_sizes": [
+      128,
+      64
+    ],
+    "dropout": 0.1,
+    "device": "auto",
+    "training": {
+      "epochs": 30,
+      "batch_size": 256,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "grad_clip": 5.0,
+      "use_pos_weight": false
+    }
+  },
+  "strategies": [
+    {
+      "name": "full_retrain",
+      "type": "full_retrain"
+    },
+    {
+      "name": "warm_start",
+      "type": "warm_start"
+    },
+    {
+      "name": "lwf",
+      "type": "lwf",
+      "temperature": 2.0,
+      "distill_weight": 1.0,
+      "ce_weight": 1.0
+    },
+    {
+      "name": "random_replay_30",
+      "type": "random_replay",
+      "history_fraction": 0.3
+    },
+    {
+      "name": "scaffold_replay_30",
+      "type": "scaffold_replay",
+      "history_fraction": 0.3
+    },
+    {
+      "name": "chemotype_coverage_replay_30",
+      "type": "chemotype_coverage_replay",
+      "history_fraction": 0.3,
+      "coverage_weights": {
+        "scaffold_overlap": 0.4,
+        "centroid_similarity": 0.25,
+        "label_alignment": 0.2,
+        "rarity": 0.1,
+        "minority_balance": 0.05
+      }
+    }
+  ],
+  "evaluation": {
+    "primary_metric": "roc_auc"
+  },
+  "output": {
+    "root_dir": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\runs_torch_lwf_pilot"
+  },
+  "random_seed": 17
+}

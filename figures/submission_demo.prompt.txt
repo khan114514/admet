@@ -1,0 +1,39 @@
+﻿Create a publication-ready method overview figure for a machine learning paper on single-cell continual learning.
+
+Canvas and style:
+- pure white background
+- clean vector-style academic diagram
+- neat alignment, balanced spacing, no decorative icons
+- sharp arrows, crisp block boundaries, high legibility
+- restrained journal-style palette: blue-gray for standard modules, orange for novel modules
+- no gradients, no shadows, no photo elements, no 3D effects
+
+Layout:
+- horizontal layout suitable for a paper column or wide figure
+- add a small title at the top: Continual Learning for Single-Cell Annotation
+- include a thin task-stream ribbon above the pipeline with labels: Task 1, Task 2, Task 3, ...
+
+Main modules from left to right:
+1. Incoming Cell Batch
+2. QC + Normalize
+3. Cell Encoder
+4. Memory Replay
+5. Continual Update
+6. Cell Type Prediction
+
+Connections:
+- draw the main left-to-right data flow with clean arrows
+- add a feedback arrow from Continual Update back to Memory Replay
+- add a small side label near Memory Replay: past representative cells
+
+Emphasis:
+- highlight Memory Replay and Continual Update as the key novel components in orange
+- keep the other modules in muted blue-gray
+- use short labels only
+- make text large enough to be readable in a conference paper figure
+
+Output quality requirements:
+- publication-ready look
+- minimal clutter
+- visually consistent line weights
+- suitable as a first-pass figure for a NeurIPS, ICML, Nature Methods, or Bioinformatics style paper

@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-03-17T10:41:41.630692+00:00",
+  "model": "gemini-2.5-flash-image",
+  "endpoint": "https://www.packyapi.com/v1beta/models/gemini-2.5-flash-image:generateContent",
+  "references": [],
+  "usage_metadata": {
+    "promptTokenCount": 34,
+    "candidatesTokenCount": 1290,
+    "totalTokenCount": 1324,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 34
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1290
+      }
+    ]
+  },
+  "response_id": "5C-5aZ3-N-OBjrEPoaLb-A8",
+  "model_version": "gemini-2.5-flash-image"
+}

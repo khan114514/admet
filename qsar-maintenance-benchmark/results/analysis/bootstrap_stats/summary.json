@@ -1,0 +1,38 @@
+[
+  {
+    "mean": 0.00860846966192938,
+    "ci_low": -0.0079863094674721,
+    "ci_high": 0.02399601145722105,
+    "left_strategy": "chemotype_coverage_replay_30",
+    "right_strategy": "scaffold_replay_30",
+    "metric": "mean_fp_roc_auc",
+    "num_endpoints": 8
+  },
+  {
+    "mean": 0.017336127441156132,
+    "ci_low": 0.003368431180632368,
+    "ci_high": 0.03459636272961997,
+    "left_strategy": "chemotype_coverage_replay_30",
+    "right_strategy": "random_replay_30",
+    "metric": "mean_fp_roc_auc",
+    "num_endpoints": 8
+  },
+  {
+    "mean": -0.0008881986246841236,
+    "ci_low": -0.015592000582940455,
+    "ci_high": 0.013009559799931505,
+    "left_strategy": "chemotype_coverage_replay_30",
+    "right_strategy": "scaffold_replay_30",
+    "metric": "mean_ood_roc_auc",
+    "num_endpoints": 8
+  },
+  {
+    "mean": 0.004543778575112387,
+    "ci_low": -0.05037066707889836,
+    "ci_high": 0.054965472980259715,
+    "left_strategy": "ensemble",
+    "right_strategy": "full_retrain",
+    "metric": "mean_ood_roc_auc",
+    "num_endpoints": 8
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "input_path": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\analysis\\chembl36_suite\\step_gap_vs_drift.tsv",
+  "model_path": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\analysis\\maintenance_controller_sensitivity\\fp_heavy\\maintenance_controller.joblib",
+  "num_training_windows": 46,
+  "num_endpoints": 8,
+  "training_accuracy": 0.5652173913043478,
+  "leave_one_endpoint_out_accuracy": 0.30434782608695654,
+  "mean_utility_regret": 0.03027816297016703,
+  "strategy_counts": {
+    "chemotype_coverage_replay_30": 13,
+    "random_replay_30": 11,
+    "scaffold_replay_30": 10,
+    "full_retrain": 8,
+    "warm_start": 3,
+    "ensemble": 1
+  },
+  "training_params": {
+    "input": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\analysis\\chembl36_suite\\step_gap_vs_drift.tsv",
+    "output_dir": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\analysis\\maintenance_controller_sensitivity\\fp_heavy",
+    "max_depth": 3,
+    "min_samples_leaf": 4,
+    "fp_weight": 0.6,
+    "ood_weight": 0.2,
+    "bp_weight": 0.2,
+    "time_weight": 0.15,
+    "storage_weight": 0.05
+  }
+}

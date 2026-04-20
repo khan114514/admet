@@ -1,0 +1,8 @@
+{
+  "controller_loeo_accuracy": 0.2608695652173913,
+  "controller_mean_utility_regret": 0.016224031305354242,
+  "majority_strategy": "chemotype_coverage_replay_30",
+  "majority_count": 18,
+  "num_windows": 46,
+  "majority_accuracy": 0.391304347826087
+}

@@ -1,0 +1,19 @@
+﻿Create a clean academic architecture diagram on a white background for a single-cell continual learning method.
+Style: publication-ready vector figure, minimal, readable text, flat colors, sharp arrows, no photo elements.
+
+Show these modules from left to right:
+1. Single-Cell Batch t
+2. Preprocess
+3. Cell Encoder
+4. Memory Bank
+5. Replay + Update
+6. Cell Type Output
+
+Requirements:
+- Add a small top label: Task Stream
+- Show the main data flow with clear arrows from left to right
+- Show a secondary arrow from Memory Bank into Replay + Update
+- Highlight Memory Bank and Replay + Update in orange
+- Keep the other blocks in blue-gray
+- Use short labels only
+- Make the layout suitable for an ML paper figure about continual learning

@@ -1,0 +1,9 @@
+{
+  "suite_manifest": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\manifests\\chembl36_suite_multiseed_base_runs.json",
+  "output_dir": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\analysis\\chembl36_suite_multiseed_base",
+  "num_runs": 24,
+  "num_seeds": 3,
+  "num_endpoints": 8,
+  "num_rows_seed_endpoint_strategy_summary": 144,
+  "num_rows_seed_endpoint_step_summary": 972
+}

@@ -1,0 +1,13 @@
+|--- scaffold_novelty_rate <= 0.96
+|   |--- logp_kl <= 0.08
+|   |   |--- historical_train_rows <= 2908.00
+|   |   |   |--- class: scaffold_replay_30
+|   |   |--- historical_train_rows >  2908.00
+|   |   |   |--- class: chemotype_coverage_replay_30
+|   |--- logp_kl >  0.08
+|   |   |--- current_train_rows <= 137.00
+|   |   |   |--- class: chemotype_coverage_replay_30
+|   |   |--- current_train_rows >  137.00
+|   |   |   |--- class: random_replay_30
+|--- scaffold_novelty_rate >  0.96
+|   |--- class: full_retrain

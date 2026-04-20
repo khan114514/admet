@@ -1,0 +1,56 @@
+{
+  "experiment_name": "toy_hERG_like_temporal_benchmark",
+  "data": {
+    "input_path": "data/prepared/toy_hERG_like_temporal.tsv",
+    "feature_prefix": "feature_",
+    "sample_id_column": "sample_id",
+    "smiles_column": "canonical_smiles",
+    "label_column": "label",
+    "target_type": "classification",
+    "window_index_column": "window_index",
+    "window_id_column": "window_id",
+    "subset_column": "subset",
+    "scaffold_column": "murcko_scaffold"
+  },
+  "model": {
+    "family": "mlp",
+    "hidden_layer_sizes": [
+      64,
+      32
+    ],
+    "alpha": 0.0001,
+    "learning_rate_init": 0.001,
+    "max_iter": 150
+  },
+  "strategies": [
+    {
+      "name": "full_retrain",
+      "type": "full_retrain"
+    },
+    {
+      "name": "warm_start",
+      "type": "warm_start"
+    },
+    {
+      "name": "random_replay_30",
+      "type": "random_replay",
+      "history_fraction": 0.3
+    },
+    {
+      "name": "scaffold_replay_30",
+      "type": "scaffold_replay",
+      "history_fraction": 0.3
+    },
+    {
+      "name": "ensemble",
+      "type": "ensemble"
+    }
+  ],
+  "evaluation": {
+    "primary_metric": "roc_auc"
+  },
+  "output": {
+    "root_dir": "results/runs"
+  },
+  "random_seed": 11
+}

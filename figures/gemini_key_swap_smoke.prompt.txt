@@ -1,0 +1,1 @@
+Create a simple white-background academic block diagram with two labeled boxes: Input and Output, connected by one arrow.

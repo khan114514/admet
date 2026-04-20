@@ -1,0 +1,2 @@
+endpoint	best_cv_roc_auc	n_estimators	max_depth	min_samples_leaf	class_weight	tuned_config_path	run_dir
+abcb11_bsep_inhibition	0.8955696075479272	500		1		E:\单细胞+持续学习\qsar-maintenance-benchmark\configs\rf_backbone_smoke\abcb11_bsep_inhibition.json	E:\单细胞+持续学习\qsar-maintenance-benchmark\results\runs_rf_backbone_smoke\20260416-011048-abcb11_bsep_inhibition-chembl36-suite-rf-backbone

@@ -1,0 +1,16 @@
+|--- logp_kl <= 0.08
+|   |--- nn_tanimoto_distance_mean <= 0.59
+|   |   |--- class: scaffold_replay_30
+|   |--- nn_tanimoto_distance_mean >  0.59
+|   |   |--- class: chemotype_coverage_replay_30
+|--- logp_kl >  0.08
+|   |--- nn_tanimoto_distance_mean <= 0.63
+|   |   |--- historical_train_rows <= 754.00
+|   |   |   |--- class: random_replay_30
+|   |   |--- historical_train_rows >  754.00
+|   |   |   |--- class: chemotype_coverage_replay_30
+|   |--- nn_tanimoto_distance_mean >  0.63
+|   |   |--- historical_train_rows <= 1207.50
+|   |   |   |--- class: warm_start
+|   |   |--- historical_train_rows >  1207.50
+|   |   |   |--- class: scaffold_replay_30

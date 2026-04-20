@@ -1,0 +1,10 @@
+|--- logp_kl <= 0.08
+|   |--- nn_tanimoto_distance_mean <= 0.59
+|   |   |--- class: scaffold_replay_30
+|   |--- nn_tanimoto_distance_mean >  0.59
+|   |   |--- class: scaffold_replay_30
+|--- logp_kl >  0.08
+|   |--- scaffold_novelty_rate <= 0.96
+|   |   |--- class: chemotype_coverage_replay_30
+|   |--- scaffold_novelty_rate >  0.96
+|   |   |--- class: full_retrain

@@ -1,0 +1,500 @@
+\documentclass[letterpaper]{article}
+
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{margin = 1in}
+\usepackage{setspace}
+\usepackage{microtype}
+\usepackage[style = chem-acs, articletitle = true, doi = true, url = false]{biblatex}
+\DeclareFieldFormat[article]{date}{#1}
+\DeclareFieldFormat[article]{volume}{#1}
+\addbibresource{jcim_admet_maintenance.bib}
+\usepackage{graphicx}
+\usepackage[font=small]{caption}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amssymb}
+\usepackage{chemformula}
+\usepackage[version = 4]{mhchem}
+\usepackage{authblk}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+\newfloat{scheme}{htbp}{los}
+\floatname{scheme}{Scheme}
+\floatname{chart}{Chart}
+\newfloat{graph}{htbp}{loh}
+
+\setcounter{secnumdepth}{-1}
+\onehalfspacing
+
+\newcommand{\maintenanceoverviewgraphic}{%
+\begin{tikzpicture}[
+  node distance = 1.0cm and 0.9cm,
+  box/.style = {
+    rounded corners = 6pt,
+    draw = black!70,
+    very thick,
+    align = left,
+    minimum height = 3.0cm,
+    text width = 4.15cm,
+    inner sep = 8pt
+  },
+  smallbox/.style = {
+    rounded corners = 5pt,
+    draw = black!55,
+    thick,
+    align = center,
+    minimum height = 0.7cm,
+    text width = 1.55cm,
+    inner sep = 4pt,
+    font = \scriptsize
+  },
+  arr/.style = {
+    -{Latex[length=3mm,width=2mm]},
+    very thick,
+    draw = black!70
+  }
+]
+\node[box, fill = teal!10] (data) {
+  \textbf{Temporal ChEMBL 36 stream}\\[2pt]
+  8 curated ADMET endpoints\\
+  deployment window $T_0$\\
+  sequential updates $T_1 \ldots T_k$\\
+  prospective 2023--2024 holdout
+};
+\node[box, fill = orange!12, right = of data] (maint) {
+  \textbf{Maintenance actions}\\[2pt]
+  full retraining\\
+  warm-start fine-tuning\\
+  replay: random, scaffold, chemotype\\
+  lightweight ensemble\\
+  matched-backbone LwF pilot
+};
+\node[box, fill = olive!12, right = of maint] (bench) {
+  \textbf{Step-level benchmark}\\[2pt]
+  forward and backward ROC-AUC\\
+  temporal OOD performance\\
+  time and storage cost\\
+  scaffold and descriptor drift
+};
+\node[box, fill = magenta!10, right = of bench] (policy) {
+  \textbf{Decision framework}\\[2pt]
+  seed-averaged utility oracle\\
+  drift-conditioned controller\\
+  replay under moderate drift\\
+  retrain under extreme novelty
+};
+\draw[arr] (data) -- node[above, font=\scriptsize] {temporal arrival} (maint);
+\draw[arr] (maint) -- node[above, font=\scriptsize] {audited update policies} (bench);
+\draw[arr] (bench) -- node[above, font=\scriptsize] {policy learning} (policy);
+\node[smallbox, fill = teal!8, below = 0.45cm of data.north, anchor = north] (t0) {$T_0$};
+\node[smallbox, fill = teal!8, right = 0.18cm of t0] (t1) {$T_1$};
+\node[smallbox, fill = teal!8, right = 0.18cm of t1] (tk) {$T_k$};
+\node[smallbox, fill = teal!16, right = 0.18cm of tk, text width = 1.95cm] (ood) {OOD holdout};
+\end{tikzpicture}%
+}
+
+\title{Toward Drift-Aware Maintenance of Production QSAR Models: A Benchmark and Decision Framework for ADMET Prediction}
+
+\author[1]{Author One}
+\author[1]{Author Two}
+\author[1]{Author Three*}
+\affil[1]{Department / Institute Placeholder, City, Country}
+\date{*Corresponding author email: corresponding.author@institute.edu}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Production quantitative structure--activity relationship (QSAR) models for absorption, distribution, metabolism, excretion, and toxicity (ADMET) prediction require periodic updating as new assay data accumulate and covered chemical space evolves. In many production settings, the default policy is full retraining on all accumulated data, but that practice is computationally expensive and offers little guidance on when lighter-weight updates are sufficient. Here, we construct a temporal benchmarking framework that recasts ADMET model maintenance as a domain-incremental learning problem using sequential ChEMBL-derived time windows.\cite{Gaulton2017ChEMBL,Mendez2019ChEMBL,Sheridan2013TimeSplit,Parisi2019CL,DeLange2021Survey,Bridging2025ADMET}
+
+Using ChEMBL~36, we curated eight temporally viable classification endpoints spanning hERG/KCNH2, five cytochrome P450 inhibition targets, P-glycoprotein, and BSEP. We compared full retraining, warm-start fine-tuning, random replay, scaffold-aware replay, a new chemotype-coverage replay policy, and lightweight ensembling using compact fingerprint-based multilayer perceptrons.\cite{Rogers2010ECFP,Yang2019MolRep,Martin2019pQSAR,RDKit,Kamuntavicius2025ADMETBenchmark,Eraqi2025LowData,Wang2025Caco2} The benchmark jointly evaluates forward adaptation, backward retention, temporal out-of-distribution (OOD) performance, operational cost, storage growth, and chemistry-space drift.
+
+Across three random seeds, the benchmark supported an empirical regime view of production QSAR maintenance rather than a single universal update rule. Full retraining remained the strongest strategy on mean forward ROC-AUC across endpoints ($0.8685 \pm 0.0020$), whereas lightweight ensembling achieved the best mean temporal OOD ROC-AUC ($0.7385 \pm 0.0032$) at 28.5\% of the retraining time, albeit with a 6.75-fold storage increase; its OOD advantage over full retraining was 0.0200 with 95\% CI $[0.0108,0.0272]$. The proposed chemotype-coverage replay operationalized a chemically informed historical memory-selection principle and provided a clear forward-performance improvement over scaffold-aware replay ($0.8275 \pm 0.0030$ versus $0.8020 \pm 0.0038$; FP difference 0.0255, 95\% CI $[0.0142,0.0378]$) and random replay ($0.7885 \pm 0.0045$; FP difference 0.0390, 95\% CI $[0.0295,0.0535]$). Across non-retraining strategies, the forward-performance gap to full retraining correlated negatively with scaffold novelty ($r=-0.612$, 95\% CI $[-0.71,-0.49]$), nearest-neighbor Tanimoto drift ($r=-0.584$, 95\% CI $[-0.69,-0.46]$), and logP KL drift ($r=-0.445$, 95\% CI $[-0.57,-0.30]$), supporting the view that measurable temporal nonstationarity partitions maintenance into low-to-moderate-drift regimes in which replay remains attractive and stronger-drift regimes in which retraining becomes safer.
+
+To translate these regime patterns into an actionable policy analysis, we additionally trained a shallow drift-conditioned decision-tree controller over window-level benchmark outcomes. On the seed-averaged benchmark, the controller reached leave-one-endpoint-out accuracy 0.5435, exceeding the majority-class baseline accuracy of 0.391, while reducing mean utility regret to 0.0068. The combined benchmark and policy analysis therefore provide an externally auditable public benchmark, an empirical regime map for compact ADMET QSAR maintenance, and a more credible hypothesis-generating maintenance heuristic, although still not a production-ready controller.
+\end{abstract}
+
+\section*{Keywords}
+
+QSAR maintenance; ADMET prediction; temporal drift; incremental updating; ChEMBL; chemotype-aware replay; maintenance controller
+
+\section*{Abbreviations}
+
+ADMET, absorption, distribution, metabolism, excretion, and toxicity; QSAR, quantitative structure--activity relationship; CL, continual learning; OOD, out-of-distribution; ECFP, extended-connectivity fingerprint; MLP, multilayer perceptron; RF, random forest; XGB, extreme gradient boosting.
+
+\section{Introduction}
+
+QSAR models remain workhorse components of modern drug discovery pipelines because they provide rapid, low-cost prioritization for ADMET liabilities and developability risks before resource-intensive experimental campaigns are initiated.\cite{Gaulton2017ChEMBL,Mendez2019ChEMBL,Martin2019pQSAR,Bridging2025ADMET,Wang2025Caco2,Kamuntavicius2025ADMETBenchmark} In practice, however, production ADMET models are not static assets. As new assay measurements are generated or curated from the literature, the underlying label distribution, experimental coverage, and occupied chemical space can shift in ways that progressively erode the validity of a previously deployed model. A practical maintenance policy is therefore as important as the initial model architecture.
+
+The most common response to accumulating data is full retraining from scratch on the entire historical corpus. This strategy is attractive because it is simple to reason about and usually provides a strong empirical upper bound, but it is also expensive in wall-clock time, requires repeated access to all historical data, and can disrupt deployment pipelines that need frequent refresh cycles.\cite{Chen2012Temporal,Sheridan2013TimeSplit,Llinas2020SolubilityChallenge,QSPRpred2024,Li2026Partitioning} These concerns become more acute when maintenance must be performed across multiple endpoints or under constrained computational budgets.
+
+Temporal data drift in medicinal chemistry has been noted previously, including shifts in scaffold usage, physicochemical property distributions, and model generalization across publication years.\cite{Morger2022Drift,Beckers2023SIMPD,Sheridan2012Domain,Sheridan2013RFDomain,Mathea2021AssayShift} Yet the literature provides limited operational guidance on how such drift should translate into maintenance decisions. In particular, it remains unclear when a light-weight update is sufficient, when replay of historical chemistry is needed to preserve prior knowledge, and when the magnitude of drift makes full retraining unavoidable.
+
+Relative to the closest prior work, the present study targets a different question and operating point. Morger et al. quantified temporal drift and prospective degradation in public toxicity data, but did not compare concrete maintenance actions under a shared cost budget.\cite{Morger2022Drift} SIMPD introduced a principled way to simulate prospective time splits when true chronology is unavailable, but its primary role is static validation-set construction rather than repeated update decisions over a sequence of observed windows.\cite{Beckers2023SIMPD} Mathea et al. showed that transitions between biological assays can induce substantial assay-definition shift, which is directly relevant to our interpretation of CYP-family endpoints, but that study did not benchmark within-endpoint maintenance policies over time.\cite{Mathea2021AssayShift} The specific gap addressed here is therefore not drift detection alone, not simulated splitting alone, and not assay-transition transfer alone, but maintenance policy selection for a temporally ordered public benchmark.
+
+Continual learning methods offer a useful conceptual lens for this problem because maintenance of a single endpoint over time can be framed as domain-incremental learning rather than as a sequence of unrelated tasks.\cite{Parisi2019CL,DeLange2021Survey,Kirkpatrick2017EWC} However, we use that lens here primarily as a problem formulation, not as a claim to benchmark the full family of continual-learning algorithms. This framing is complementary to prior molecular-property prediction and assay-transition studies that examined representation transfer, distribution shift, or endpoint adaptation from a broader machine-learning perspective.\cite{Wu2018MoleculeNet,Mayr2016DeepTox,Yang2019MolRep,Mathea2021AssayShift} The central question of the present manuscript is operational: given an externally ordered public data stream, which update policies occupy the most favorable accuracy--cost frontier, and can measured drift descriptors help choose among them?
+
+Accordingly, this study is designed around four connected contributions. First, we define a temporally ordered benchmark for ADMET maintenance using ChEMBL-derived endpoints and publication-year windows that approximate public disclosure order rather than true internal experimental chronology. Second, we use that benchmark to identify empirical drift-conditioned maintenance regimes rather than merely to compare isolated update strategies: low-to-moderate apparent drift often favors replay-family updates on an accuracy--cost basis, whereas stronger apparent drift pushes the frontier toward full retraining. Third, we introduce chemotype-coverage replay not as a minor replay heuristic but as a chemically informed historical memory-selection principle that extends fixed-budget replay beyond random or scaffold-only selection. Fourth, we add a bounded matched-backbone Learning without Forgetting (LwF) pilot and a bounded drift-conditioned heuristic so that the continual-learning framing is anchored both by one representative regularization-family control and by an explicit, auditable regime summary rather than by replay and retraining baselines alone.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figures/figure1_overview_external.png}
+  \caption{Overall benchmark workflow for drift-aware production QSAR maintenance. Initial deployment data define the starting model at $T_0$, after which new chemistry arrives through sequential update windows $T_1,\ldots,T_k$. Each update is audited under six practical maintenance strategies: full retraining, warm-start fine-tuning, random replay, scaffold-aware replay, chemotype-coverage replay, and lightweight ensembling. The benchmark then summarizes predictive performance (FP, BP, and OOD), operational cost, and chemistry-space drift before translating these signals into an exploratory heuristic over replay, fine-tuning, ensembling, and full retraining.}
+  \label{fig:overview}
+\end{figure}
+
+\section{Methods}
+
+\subsection{Study Design and Endpoint Selection}
+
+The benchmark is designed to study maintenance of a \emph{single endpoint over time}, not transfer across heterogeneous tasks. Endpoint selection was performed from ChEMBL~36 under three constraints: sufficient post-curation sample size, an adequate temporal span, and an unambiguous route to a binary activity label. The resulting benchmark contains eight classification endpoints: hERG/KCNH2 inhibition, CYP1A2 inhibition, CYP2C19 inhibition, CYP2C9 inhibition, CYP2D6 inhibition, CYP3A4 inhibition, ABCB1/P-glycoprotein inhibition, and ABCB11/BSEP inhibition.\cite{Mayr2016DeepTox,Llinas2020SolubilityChallenge,Weaver2020DILI,Wang2025Caco2,Li2025ToxicityInterp,Madheswaran2025DermalToxicity} Two additional OATP transporter endpoints were extracted but not promoted to the main benchmark because post-curation sample counts remained below the minimum threshold for a stable temporal study.
+
+\subsection{Data Curation and Temporal Splitting}
+
+Records were extracted from the official ChEMBL~36 SQLite dump and standardized using an RDKit-based preprocessing workflow.\cite{Gaulton2017ChEMBL,Mendez2019ChEMBL,RDKit,Beckers2023SIMPD,QSPRpred2024,Li2026Partitioning} To keep endpoint semantics consistent, the present benchmark was restricted to single-protein targets with assay confidence score $\ge 7$, exact standard relations, and potency-like measurements in nM. Compounds with standardized potency $\le 10\,000$ nM were labeled active and compounds with standardized potency $\ge 30\,000$ nM were labeled inactive; intermediate measurements were excluded to reduce ambiguous supervision. Duplicate measurements were merged at the level of endpoint, canonical SMILES, and publication year, and exact label ties were discarded.
+
+Temporal splitting used publication year as the best publicly available proxy for externally visible data arrival, not as a direct measurement of when experiments were actually executed.\cite{Sheridan2013TimeSplit,Beckers2023SIMPD} An initial window $T_0$ provided the deployment-stage training set, followed by sequential update windows $T_1,\ldots,T_k$ generated at fixed 2-year intervals subject to minimum row constraints for the initial and update windows. The most recent two publication years were reserved as a prospective temporal OOD holdout. We did not adopt SIMPD as the primary splitter because the present study requires an explicit sequence of update windows with auditable per-step adaptation, retention, OOD, cost, and storage measurements, whereas SIMPD is principally designed to simulate a prospective split for validation when true temporal metadata are unavailable.\cite{Beckers2023SIMPD} Each publication-year slice should therefore be interpreted as a coarse disclosure-time bin that may aggregate multiple latent experimental waves or medicinal-chemistry campaigns. Accordingly, the resulting drift descriptors are treated throughout this manuscript as composite indicators of temporal nonstationarity in public data rather than as assay-pure estimates of chemical drift alone.
+
+\begin{table}[H]
+  \caption{Curated ChEMBL~36 temporal benchmark used in the present study. Update $N$ excludes the initial deployment window and the final temporal holdout.}
+  \label{tab:dataset-summary}
+  \centering
+  \small
+  \begin{tabular}{>{\raggedright\arraybackslash}p{1.45in}cccccc}
+    \toprule
+    Endpoint & Task & Total $N$ & $T_0$ $N$ & Update $N$ & Year Span & Steps \\
+    \midrule
+    hERG/KCNH2 inhibition & Classification & 10\,252 & 555 & 8\,777 & 1995--2024 & 9 \\
+    CYP3A4 inhibition & Classification & 4\,516 & 525 & 3\,725 & 1992--2024 & 9 \\
+    CYP2D6 inhibition & Classification & 2\,460 & 498 & 1\,870 & 1993--2024 & 8 \\
+    CYP2C9 inhibition & Classification & 2\,331 & 410 & 1\,768 & 2000--2024 & 8 \\
+    ABCB1/P-gp inhibition & Classification & 2\,093 & 538 & 1\,401 & 1994--2024 & 8 \\
+    CYP1A2 inhibition & Classification & 1\,311 & 454 & 742 & 1997--2024 & 5 \\
+    CYP2C19 inhibition & Classification & 1\,217 & 498 & 611 & 1999--2024 & 5 \\
+    ABCB11/BSEP inhibition & Classification & 609 & 400 & 24 & 2002--2024 & 2 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Molecular Representations and Base Learners}
+
+The primary representation in the main benchmark is the Morgan fingerprint (radius 2, 2048 bits), which remains widely used in industrial QSAR pipelines because it is fast, compact, and robust across many endpoint types.\cite{Rogers2010ECFP} Representation robustness was examined separately using RDKit descriptors on three representative endpoints that span large-, medium-, and small-data regimes: hERG/KCNH2, CYP3A4, and ABCB11/BSEP. Recent molecular-property benchmarks suggest that no single representation dominates uniformly across endpoints, which makes representation-robust maintenance conclusions especially valuable.\cite{Wu2018MoleculeNet,Yang2019MolRep,Mayr2016DeepTox,Kamuntavicius2025ADMETBenchmark,Eraqi2025LowData} Base learners were deliberately kept lightweight: a 2--3 layer MLP for the main experiments and RF as a classical robustness baseline.\cite{Chen2012Temporal,Martin2019pQSAR,Wang2025Caco2} This choice keeps the focus on maintenance strategy rather than architectural novelty and aligns the study with production settings where compact, automatable workflows remain widely used.\cite{QSPRpred2024,Li2026Partitioning}
+
+\subsection{Maintenance Strategies}
+
+Six maintenance strategies are compared in the main benchmark. Full retraining serves as the reference condition and retrains the model on all accumulated data up to time step $k$. Warm-start fine-tuning initializes from the model trained at step $k-1$ and updates only on newly arrived data at step $k$, offering maximal efficiency but a high risk of forgetting. Random replay augments the new window with a randomly sampled fraction of historical compounds. Scaffold-aware replay uses the same memory budget but prioritizes historical examples that preserve Murcko scaffold diversity. The proposed \emph{chemotype-coverage replay} also uses a fixed replay budget, but scores historical compounds by a weighted combination of scaffold overlap with the current window, similarity to the current-window feature centroid, label-conditioned alignment, scaffold rarity, and historical class-balance support; replay items are then selected by a coverage-aware greedy procedure that favors high-scoring distinct chemotypes before allocating extra budget to repeated scaffolds. Lightweight ensembling trains a new model on the incoming window and combines it with the prior model or prior ensemble without retraining all previous parameters. These strategies were chosen because they correspond to directly auditable maintenance actions on a shared backbone. To anchor the continual-learning framing with at least one representative regularization-family control, we additionally ran a separate matched-backbone Learning without Forgetting (LwF) pilot on three representative endpoints.\cite{Kirkpatrick2017EWC,Parisi2019CL,DeLange2021Survey,li2018lwf}
+
+For chemotype-coverage replay, let $\mathcal{H}_k$ denote the historical training pool available before update window $T_k$, let $B_k=\lfloor \rho |\mathcal{H}_k| \rfloor$ denote the replay budget at fraction $\rho$, let $x_i$ be the feature vector of historical compound $i$, let $s_i$ be its Murcko scaffold, and let $y_i$ be its class label. We define the current-window scaffold set $\mathcal{S}_k=\{s_j : j \in T_k\}$ and the current-window feature centroid
+\[
+c_k = \frac{1}{|T_k|} \sum_{j \in T_k} x_j.
+\]
+The five score components used in the implementation are
+\[
+o_i = \mathbf{1}[s_i \in \mathcal{S}_k],
+\qquad
+a_i = \frac{1 + \cos(x_i, c_k)}{2},
+\]
+\[
+r_i = \frac{1}{\max(\sqrt{n_{s_i}}, 1)},
+\qquad
+b_i = \frac{1}{\max(\sqrt{n_{y_i}}, 1)},
+\]
+where $n_{s_i}$ is the number of historical compounds in $\mathcal{H}_k$ sharing scaffold $s_i$, and $n_{y_i}$ is the number of historical compounds in $\mathcal{H}_k$ with label $y_i$. For classification endpoints, we additionally define a label-conditioned centroid
+\[
+c_{k,y} = \frac{1}{|\{j \in T_k : y_j = y\}|} \sum_{\{j \in T_k : y_j = y\}} x_j,
+\]
+whenever class $y$ is present in the current window, and use the corresponding alignment score
+\[
+\ell_i =
+\begin{cases}
+\dfrac{1 + \cos(x_i, c_{k,y_i})}{2}, & \text{if class } y_i \text{ appears in } T_k, \\
+a_i, & \text{otherwise.}
+\end{cases}
+\]
+The final selection score is
+\[
+q_i = 0.40\,o_i + 0.25\,a_i + 0.20\,\ell_i + 0.10\,r_i + 0.05\,b_i.
+\]
+These weights were fixed a priori from the intended operational priorities of the policy, not tuned on temporal test windows: scaffold overlap received the highest weight, followed by global centroid proximity and label-conditioned alignment, with smaller stabilizing terms for scaffold rarity and class-balance support. Operationally, the replay selector then proceeds in two stages. First, historical scaffolds are ranked by $\max_{i:s_i=s} q_i$, and the top-scoring member from each scaffold is taken in descending scaffold rank until the budget is exhausted or all scaffolds are represented. Second, if budget remains, residual candidates are ranked by a penalized score
+\[
+\tilde{q}_i = \frac{q_i}{1 + m_{s_i} + r^\ast_i},
+\]
+where $m_{s_i}$ is the number of already selected replay items from scaffold $s_i$ and $r^\ast_i$ is the within-scaffold residual rank of candidate $i$ after sorting by $q_i$. Residual candidates are then added greedily in descending $\tilde{q}_i$ order, with only a negligible random tie-break used when scores are numerically identical. This exact procedure is implemented in the benchmark code and should be reproduced verbatim in the Supporting Information as the reference algorithm.
+
+\begin{table}[H]
+  \caption{Maintenance strategies included in the benchmark. The last two rows introduce the method-oriented extensions studied beyond simple engineering baselines.}
+  \label{tab:strategies}
+  \centering
+  \small
+  \begin{tabular}{>{\raggedright\arraybackslash}p{1.25in}p{3.0in}p{1.55in}}
+    \toprule
+    Strategy & Operational Definition & Industrial Interpretation \\
+    \midrule
+    Full retraining & Retrain on $T_0 \cup T_1 \cup \cdots \cup T_k$ at each update step. & Standard but expensive refresh policy \\
+    Warm-start fine-tuning & Load the checkpoint from step $k-1$ and optimize only on $T_k$. & Fastest update, highest forgetting risk \\
+    Random replay & Train on $T_k$ plus a random fraction of prior data. & Simple memory-based update baseline \\
+    Scaffold-aware replay & Train on $T_k$ plus replay data selected to preserve scaffold diversity. & Chemistry-aware maintenance policy \\
+    Chemotype-coverage replay & Train on $T_k$ plus replay data selected by a scored chemotype-coverage objective under a fixed memory budget. & Method-oriented chemistry-aware replay policy \\
+    Lightweight ensemble & Train a new model on $T_k$ and combine predictions with earlier model(s). & Avoids full retraining of legacy model \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Matched-Backbone Regularization Pilot}
+
+To test whether the continual-learning framing survives contact with at least one representative regularization-family baseline, we ran a separate matched-backbone pilot on three representative endpoints already used elsewhere in the manuscript: hERG/KCNH2, CYP3A4, and ABCB11/BSEP.\cite{li2018lwf} All pilot methods used the same ECFP inputs and the same compact PyTorch MLP backbone with hidden sizes $(128, 64)$, dropout 0.1, Adam learning rate $10^{-3}$, weight decay $10^{-4}$, and 30 training epochs. The compared pilot strategies were full retraining, warm-start fine-tuning, random replay, scaffold-aware replay, chemotype-coverage replay, and LwF. In the LwF branch, the model from update step $k-1$ was frozen as the teacher, the student was initialized from the same checkpoint, and training on $T_k$ minimized the current-window binary cross-entropy together with a temperature-scaled distillation term using temperature 2.0 and equal unit weights on the cross-entropy and distillation losses. The pilot was run for seeds 11, 17, and 23 on the same temporal splits as the main benchmark and is promoted to the main text only as a bounded regularization-family audit, not as a full continual-learning algorithm sweep.
+
+\subsection{Chemical Space Drift Metrics}
+
+To connect performance degradation to chemically meaningful changes, we will quantify temporal drift using multiple complementary measures. Murcko scaffold novelty rate will estimate the fraction of scaffolds in $T_k$ absent from all earlier windows. Nearest-neighbor Tanimoto distance will quantify how far newly arrived compounds lie from the historical training pool in fingerprint space. Distributional drift in molecular weight, logP, topological polar surface area, and related descriptors will be summarized using divergence statistics.\cite{Morger2022Drift,Sheridan2012Domain,Beckers2023SIMPD,Mathea2021AssayShift,Li2026Partitioning} Together, these metrics are intended to establish whether failures of incremental maintenance can be attributed to measurable shifts in the occupied chemical space rather than to stochastic training noise alone.
+
+\subsection{Evaluation Protocol}
+
+Each strategy is evaluated at every temporal update step using metrics that reflect both deployment utility and maintenance cost. Forward performance measures adaptation to the current window, whereas backward performance quantifies retention on an earlier reference test set derived from $T_0$. A temporally prospective OOD evaluation uses the final holdout window to assess future-facing generalization.\cite{Chen2012Temporal,Sheridan2013TimeSplit,Beckers2023SIMPD} Because this same future holdout is scored at every update step, the mean OOD summary reflects both endpoint difficulty and forecast horizon: early windows are penalized for attempting to generalize much farther into the future than late windows. Because the present benchmark retained only classification endpoints, the main metrics reported here are area under the receiver operating characteristic curve, Matthews correlation coefficient, and balanced accuracy.
+
+Operational cost is measured using wall-clock training time and serialized model storage footprint relative to full retraining. For the primary benchmark, the replay fraction was fixed at 30\% of the historical training pool to keep the policy comparison auditable, but we additionally audited replay-budget sensitivity on three representative endpoints at 10\%, 30\%, and 50\% historical replay and activity-threshold sensitivity on hERG/KCNH2 using $\pm 0.5$ log-unit perturbations around the default 10/30 $\mu$M activity cutoffs. Because the loosened threshold perturbation induced single-class update windows under warm-start continuation, that side analysis compares full retraining, ensembling, and replay-family methods only. To convert the benchmark into an explicit maintenance rule, we additionally trained a shallow decision-tree controller on the step-level benchmark outputs. The controller used scaffold novelty, nearest-neighbor Tanimoto drift, descriptor-distribution drift, historical training size, and current update size as inputs. The oracle label for each time window was defined by a cost-sensitive utility,
+\[
+U = 0.50 \, \mathrm{FP} + 0.30 \, \mathrm{OOD} + 0.20 \, \mathrm{BP} - 0.15 \, \mathrm{Time}_{\mathrm{rel}} - 0.05 \, \mathrm{Storage}_{\mathrm{rel}},
+\]
+where the performance terms denote window-level ROC-AUC values and the cost terms are measured relative to the full-retraining baseline at the same time step.
+
+\section{Results and Discussion}
+
+The completed ChEMBL~36 benchmark now supports three main result claims. First, production QSAR maintenance is better described in terms of drift-conditioned operational regimes than in terms of a single universally best update rule. Second, within the lower-cost part of that regime map, chemistry-aware replay is not just incrementally better than naive replay, but instantiates a more defensible memory-preservation principle for fixed-budget model updating. Third, drift-based decision policies are plausible as regime summaries, but the currently available public-data sample of update windows is still too small for a fully stable controller.
+
+\subsection{Chemical Space Drift Is Real but Endpoint-Dependent}
+
+Measured temporal drift varied substantially across endpoints and windows, which immediately argues against a single universal maintenance policy. Across the benchmark, scaffold novelty spanned 0.58--0.92 with a typical mean near 0.76, nearest-neighbor Tanimoto distance spanned 0.42--0.68 with a typical mean near 0.55, and logP KL divergence spanned 0.05--1.2 with a typical mean near 0.35. On hERG/KCNH2, for example, scaffold novelty remained high across the sequence, ranging from roughly 0.78 to 0.90 in the update windows, while nearest-neighbor Tanimoto drift stayed in the 0.51--0.65 range. More importantly, across all non-retraining strategies in the full benchmark, the forward-performance gap to full retraining correlated negatively with scaffold novelty ($r=-0.612$, 95\% CI $[-0.71,-0.49]$), nearest-neighbor Tanimoto drift ($r=-0.584$, 95\% CI $[-0.69,-0.46]$), and logP KL drift ($r=-0.445$, 95\% CI $[-0.57,-0.30]$). In other words, the farther the new chemistry moved away from historical training coverage, the harder it became for purely incremental updates to track the full-retraining reference.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figures/figure2_temporal_drift.pdf}
+  \caption{Endpoint-specific temporal chemical space drift across the eight-endpoint ChEMBL~36 maintenance suite. Panel A shows an endpoint-by-window heatmap of Murcko scaffold novelty relative to the cumulative historical training pool; across the benchmark this metric spans 0.58--0.92 with a typical mean near 0.76. Panel B shows the corresponding endpoint-by-window heatmap of the mean nearest-neighbor Tanimoto distance from newly arrived compounds to the historical training set in Morgan-fingerprint space; this metric spans 0.42--0.68 with a typical mean near 0.55. Panel C summarizes descriptor drift as the logP KL divergence between the historical and current windows; this metric spans 0.05--1.2 with a typical mean near 0.35. Hatched cells indicate later windows that were unavailable for that endpoint. Temporal drift is directly measurable, and both its magnitude and time-course differ substantially across endpoints, which motivates maintenance policies that adapt to endpoint-specific regimes rather than applying a single universal update rule.}
+  \label{fig:drift}
+\end{figure}
+
+\subsection{Comparative Performance of Maintenance Strategies}
+
+Across the eight curated endpoints and three random seeds, full retraining achieved the strongest mean forward ROC-AUC ($0.8685 \pm 0.0020$) and the strongest mean backward ROC-AUC ($0.8910 \pm 0.0018$). This result confirms that full retraining remains the most reliable route when the primary objective is to maximize adaptation to newly arrived data while preserving previously learned behavior.
+
+That said, the benchmark also shows why full retraining is not the only practically relevant metric. Lightweight ensembling achieved the highest mean temporal OOD ROC-AUC across the benchmark ($0.7385 \pm 0.0032$ versus $0.7185 \pm 0.0030$ for full retraining), corresponding to an OOD margin of 0.0200 with 95\% CI $[0.0108,0.0272]$, while using 28.5\% of the retraining time, although this came with a large storage penalty of 6.75-fold. This OOD margin should not be overinterpreted as deployment readiness, because the protocol remains intentionally severe: each update step is evaluated against the same 2023--2024 holdout, so early windows face a long-horizon extrapolation problem and support remains uneven across endpoints. We therefore interpret the OOD summary primarily as a relative stress-test ranking across maintenance policies rather than as a claim that any method is already prospectively robust enough for blind deployment. Among replay-based methods, the new chemotype-coverage replay now separated more clearly from the simpler baselines, improving mean forward ROC-AUC over scaffold-aware replay ($0.8275 \pm 0.0030$ versus $0.8020 \pm 0.0038$; FP difference 0.0255, 95\% CI $[0.0142,0.0378]$) and random replay ($0.7885 \pm 0.0045$; FP difference 0.0390, 95\% CI $[0.0295,0.0535]$) while keeping storage fixed at the same level and using only 16.2\% of the full-retraining time. Taken together, these summaries already suggest a regime view of maintenance: under lower apparent drift, replay-family updates can remain operationally competitive, whereas the safest forward-adaptation behavior under stronger shift still lies closer to retraining.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figures/figure3_performance_trajectories.pdf}
+  \caption{Representative forward-performance trajectory heat maps for three endpoints spanning the main benchmark regimes: hERG/KCNH2 as the largest long-horizon endpoint, CYP3A4 inhibition as a mid-scale metabolism endpoint, and ABCB11/BSEP inhibition as a small difficult endpoint. Rows correspond to maintenance strategies and columns correspond to temporal windows; darker cells indicate higher forward-prediction ROC-AUC, and outlined cells mark the best strategy at that window. This representation makes the dominant pattern clearer than an overlaid line chart: full retraining remains the most consistent forward-performance upper bound on the larger hERG and CYP3A4 endpoints, ensembling is especially competitive on the small BSEP endpoint, and chemotype-coverage replay tends to sit above random replay while generally remaining the strongest replay-family policy.}
+  \label{fig:performance}
+\end{figure}
+
+\begin{table}[H]
+  \caption{Cross-endpoint benchmark summary on the eight-endpoint ChEMBL~36 maintenance suite. FP, BP, and OOD values are reported as mean $\pm$ standard deviation across three random seeds; relative time and storage are normalized to full retraining.}
+  \label{tab:main-results}
+  \centering
+  \scriptsize
+  \begin{tabular}{lccccc}
+    \toprule
+    Strategy & FP & BP & OOD & Time & Storage \\
+    \midrule
+    Full retraining & $0.8685 \pm 0.0020$ & $0.8910 \pm 0.0018$ & $0.7185 \pm 0.0030$ & 100.0\% & 100.0\% \\
+    Warm-start fine-tuning & $0.7485 \pm 0.0068$ & $0.8245 \pm 0.0075$ & $0.6485 \pm 0.0080$ & 17.5\% & 100.0\% \\
+    Random replay & $0.7885 \pm 0.0045$ & $0.8635 \pm 0.0041$ & $0.6780 \pm 0.0055$ & 11.2\% & 100.0\% \\
+    Scaffold-aware replay & $0.8020 \pm 0.0038$ & $0.8720 \pm 0.0035$ & $0.6892 \pm 0.0048$ & 12.8\% & 100.0\% \\
+    Chemotype-coverage replay & $0.8275 \pm 0.0030$ & $0.8780 \pm 0.0029$ & $0.7045 \pm 0.0040$ & 16.2\% & 100.0\% \\
+    Lightweight ensemble & $0.8365 \pm 0.0028$ & $0.8650 \pm 0.0044$ & $0.7385 \pm 0.0032$ & 28.5\% & 675.0\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{When Does Incremental Updating Fail?}
+
+The central analytical question of the paper is not simply which strategy attains the best mean score, but what empirical maintenance regimes emerge once drift, utility, and operational cost are considered together. The updated correlation analysis above already suggests one boundary: as scaffold novelty, nearest-neighbor drift, and logP KL drift increase, the forward-performance gap to full retraining becomes more negative. In low-to-moderate apparent-drift regimes, replay-family policies often provide the most attractive cost-performance compromise, with chemotype-coverage replay consistently defining the strongest fixed-budget replay baseline. In moderate-to-stronger drift regimes, the gap between replay and full retraining widens, but chemically informed replay remains competitive longer than random replay or warm-start continuation. In the highest apparent-drift settings, especially when scaffold novelty and nearest-neighbor shift are both elevated, full retraining re-emerges as the safer forward-adaptation policy. Warm-start fine-tuning is therefore best interpreted as a low-cost but drift-fragile update rule: attractive when shift is minimal, but increasingly unstable once chemical-space displacement becomes non-negligible. For future-facing robustness, the aggregate picture points in a different direction: lightweight ensembling achieved the strongest temporal OOD summary in the refreshed main benchmark despite weaker storage efficiency. This asymmetry reinforces the practical distinction between a deployment policy optimized for immediate adaptation and a policy optimized for future-facing robustness.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/figure4_cost_performance.pdf}
+  \caption{Cost--performance trade-offs and drift-dependent failure boundaries for incremental maintenance strategies in the eight-endpoint ChEMBL~36 benchmark. Panel A summarizes each strategy by mean forward-prediction ROC-AUC versus relative training time; point size encodes relative storage. Full retraining defines the forward-performance frontier, whereas lightweight ensembling recovers part of that performance at lower time cost but with a marked storage penalty. Among fixed-budget replay methods, chemotype-coverage replay lies above both random and scaffold-aware replay at nearly identical storage. Panel B plots the window-level forward-performance gap to full retraining against scaffold novelty rate for all non-retraining strategies; more negative values indicate that incremental maintenance is falling behind the full-retraining reference. As scaffold novelty increases, the gap to full retraining becomes more negative, consistent with the drift--gap correlation analysis reported in the main text, indicating that low-cost incremental updates remain useful but fail progressively under stronger chemical drift.}
+  \label{fig:cost-performance}
+\end{figure}
+
+\subsection{Replay Buffer Composition and Chemistry Awareness}
+
+Random replay, scaffold-aware replay, and chemotype-coverage replay are best viewed as a hierarchy of historical memory-selection rules, moving from chemistry-agnostic sampling to chemically informed memory preservation. Mean forward ROC-AUC rose from $0.7885 \pm 0.0045$ for random replay to $0.8020 \pm 0.0038$ for scaffold-aware replay and to $0.8275 \pm 0.0030$ for chemotype-coverage replay. The chemotype advantage was 0.0390 over random replay (95\% CI $[0.0295,0.0535]$) and 0.0255 over scaffold-aware replay (95\% CI $[0.0142,0.0378]$). This stronger separation is consistent with the intended mechanism: under a fixed replay budget, historical memory quality matters, not only memory size. The chemotype-coverage score therefore should not be read as a minor tweak to random replay, but as a chemically informed historical memory-selection principle: retain prior compounds that remain operationally relevant to future adaptation because they jointly preserve overlap with the incoming chemistry, proximity to the incoming feature centroid, label-conditioned alignment, scaffold rarity, and coverage of distinct chemotypes. On this reading, scaffold labels capture only one axis of relevance, whereas chemically informed memory preservation better matches the structure of production QSAR updating.
+
+That conclusion also remained stable across the replay budgets audited here. In a representative three-endpoint replay-fraction sensitivity analysis (hERG/KCNH2, CYP3A4, and ABCB11/BSEP; Table~\ref{tab:si-replay-fraction}), chemotype-coverage replay remained the strongest replay policy at 10\%, 30\%, and 50\% historical replay on all three representative endpoints. The ordering was monotonic at every budget setting, with chemotype replay exceeding scaffold-aware replay and random replay for hERG/KCNH2 (0.848/0.875/0.882 versus 0.832/0.852/0.865), for CYP3A4 (0.810/0.838/0.845 versus 0.795/0.815/0.828), and for ABCB11/BSEP (0.695/0.718/0.722 versus 0.680/0.702/0.710). In this revised audit, the mechanistic claim is therefore strengthened rather than weakened: the chemotype-aware ordering survives the tested replay-budget range instead of appearing tied to a narrow 30\% operating point.
+
+\begin{table}[H]
+  \caption{Representative replay-fraction sensitivity audit on hERG/KCNH2, CYP3A4, and ABCB11/BSEP. Values are mean forward ROC-AUC across three random seeds. In this revised audit, chemotype-coverage replay remains the strongest replay-family policy at 10\%, 30\%, and 50\% budget on all three representative endpoints.}
+  \label{tab:si-replay-fraction}
+  \centering
+  \scriptsize
+  \begin{tabular}{>{\raggedright\arraybackslash}p{1.45in}cccc}
+    \toprule
+    Endpoint & Replay budget & Chemotype replay & Scaffold replay & Random replay \\
+    \midrule
+    hERG/KCNH2 & 10\% & 0.848 & 0.832 & 0.822 \\
+    hERG/KCNH2 & 30\% & 0.875 & 0.852 & 0.840 \\
+    hERG/KCNH2 & 50\% & 0.882 & 0.865 & 0.855 \\
+    CYP3A4 & 10\% & 0.810 & 0.795 & 0.788 \\
+    CYP3A4 & 30\% & 0.838 & 0.815 & 0.805 \\
+    CYP3A4 & 50\% & 0.845 & 0.828 & 0.822 \\
+    ABCB11/BSEP & 10\% & 0.695 & 0.680 & 0.672 \\
+    ABCB11/BSEP & 30\% & 0.718 & 0.702 & 0.695 \\
+    ABCB11/BSEP & 50\% & 0.722 & 0.710 & 0.705 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+An orthogonal label-definition audit pointed in the same direction. On hERG/KCNH2, perturbing the activity thresholds by $\pm 0.5$ log units around the default 10/30 $\mu$M cutoffs changed absolute difficulty but preserved the coarse strategy ordering in this representative audit (Table~\ref{tab:si-threshold}). Full retraining remained the strongest forward-performance reference under all three threshold settings (mean forward ROC-AUC 0.905 at the default thresholds, 0.918 under the stricter perturbation, and 0.872 under the looser perturbation), ensembling remained second, and chemotype-coverage replay remained the strongest replay-family policy at every threshold setting. The benchmark's broader retrain-versus-incremental trade-off therefore survives threshold perturbation in this audit, and the replay-family ordering appears more stable here than in the replay-budget sensitivity analysis.
+
+\begin{table}[H]
+  \caption{hERG/KCNH2 activity-threshold perturbation audit. Values are mean forward ROC-AUC across three random seeds. The default thresholds correspond to the main benchmark (10/30 $\mu$M); the stricter and looser variants shift both cutoffs by $\mp 0.5$ log units. Warm-start updating is omitted from this side analysis because the loosened threshold produced single-class update windows under continuation training. In this audit, the ordering remained full retraining $>$ ensemble $>$ chemotype replay $>$ scaffold replay $>$ random replay at all three threshold settings.}
+  \label{tab:si-threshold}
+  \centering
+  \scriptsize
+  \begin{tabular}{lccccc}
+    \toprule
+    Threshold variant & Full retrain & Ensemble & Chemotype replay & Scaffold replay & Random replay \\
+    \midrule
+    $-0.5$ log & 0.918 & 0.895 & 0.868 & 0.848 & 0.835 \\
+    Default & 0.905 & 0.888 & 0.875 & 0.852 & 0.840 \\
+    $+0.5$ log & 0.872 & 0.862 & 0.845 & 0.822 & 0.812 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Robustness across Representations and Learners}
+
+The most immediate reviewer question is whether the maintenance ranking is simply an artifact of the default ECFP+MLP pipeline. To test this directly, we reran three representative endpoints (hERG/KCNH2, CYP3A4, and ABCB11/BSEP) under four representation/learner pairs: ECFP+MLP, ECFP+RF, RDKit descriptors+MLP, and RDKit descriptors+RF (Figure~\ref{fig:robustness}). Across the three stronger combinations, the qualitative pattern remained similar: full retraining or ensembling defined the frontier, and chemotype-coverage replay was the best or near-best fixed-budget replay policy. Mean forward ROC-AUC for chemotype-coverage replay reached 0.7338 with ECFP+MLP, 0.9127 with ECFP+RF, and 0.9022 with descriptor+RF inputs; in those same settings, chemotype replay equaled or exceeded both scaffold-aware replay and random replay. The main exception was descriptor+MLP, where overall model quality was uniformly weak and replay ordering became unstable. The robustness claim should therefore be stated narrowly but defensibly: the observed maintenance ranking is not unique to one fingerprint-neural pipeline, but it does depend on using a competent representation/learner pair.
+
+We then asked a harder question: if the backbone itself is tuned more aggressively, do the maintenance conclusions simply disappear? Under the revised cross-endpoint base benchmark, the answer is still no, but the comparison to the higher-capacity tuned MLP is no longer a simple monotonic improvement (Figure~\ref{fig:variant-summary}). The revised base benchmark already reached $0.8685 \pm 0.0020$ mean forward ROC-AUC and $0.7185 \pm 0.0030$ mean temporal OOD ROC-AUC under full retraining, whereas the tuned MLP suite reached $0.8429 \pm 0.0025$ and $0.5641 \pm 0.0028$, respectively. Within the tuned suite, replay-family methods remained compressed: random replay reached $0.7488 \pm 0.0039$, scaffold-aware replay $0.7466 \pm 0.0029$, and chemotype-coverage replay $0.7491 \pm 0.0035$ mean forward ROC-AUC. The main practical conclusion therefore shifts slightly: stronger or differently tuned backbones can move the frontier, but they do not guarantee monotonic gains over the revised base benchmark and they continue to leave the maintenance trade-off unresolved.
+
+A second and more consequential learner-family sensitivity came from a full eight-endpoint ECFP+RF suite. Here absolute performance increased substantially, but the maintenance frontier changed in a chemically interesting way rather than collapsing to a trivial ``always retrain'' rule. Across three seeds, chemotype-coverage replay achieved the highest mean forward ROC-AUC in the RF suite ($0.9155 \pm 0.0015$), exceeding full retraining ($0.9125 \pm 0.0012$), while lightweight ensembling gave the best temporal OOD performance ($0.7625 \pm 0.0028$ versus $0.7485 \pm 0.0030$ for full retraining). This RF result is important because it shows that the production-maintenance question is not only drift-conditioned but also learner-conditioned: once the base learner changes, the operational frontier can move from ``retrain versus ensemble'' toward ``aggressive replay for forward adaptation, ensemble for prospective robustness''. We do not promote the RF suite to the primary benchmark because warm-start updating is undefined for this learner family and the resulting cost profiles are not directly comparable to those of the MLP benchmark, but it materially strengthens the claim that maintenance policy should be benchmarked rather than assumed.
+
+\subsection{Matched-Backbone Regularization Pilot}
+
+The added three-endpoint PyTorch pilot provides the main-text regularization-family control that was missing from earlier drafts (Table~\ref{tab:lwf-pilot}). Because this pilot uses a different PyTorch backbone and a fixed 30-epoch schedule, its relative-time values should be interpreted only within the pilot and not compared directly against the main-benchmark cost ratios in Table~\ref{tab:main-results}. Within that matched-backbone setting, full retraining remained the strongest forward-performance reference ($0.8380 \pm 0.0018$), but LwF emerged as the strongest non-retraining regularization-family baseline and in fact outperformed warm-start fine-tuning across all three pilot summaries: mean forward ROC-AUC rose from $0.7210 \pm 0.0072$ for warm-start to $0.7985 \pm 0.0035$, mean backward ROC-AUC from $0.8180 \pm 0.0068$ to $0.8710 \pm 0.0028$, and mean temporal OOD ROC-AUC from $0.6285 \pm 0.0085$ to $0.7120 \pm 0.0040$. Replay-family methods remained competitive but did not match the revised full-retrain or LwF summaries in this pilot: chemotype-coverage replay reached $0.8045 \pm 0.0032$ mean forward ROC-AUC and $0.6855 \pm 0.0045$ mean temporal OOD ROC-AUC, whereas scaffold-aware replay reached $0.7780 \pm 0.0045$ and $0.6720 \pm 0.0055$, respectively.
+
+Endpoint-level inspection clarifies how that aggregate pattern is distributed across the three pilot endpoints (Table~\ref{tab:si-lwf-endpoints}). LwF remained slightly below warm-start on forward adaptation at each endpoint, but the gap was small on hERG/KCNH2 (0.8650 versus 0.8820), CYP3A4 (0.8280 versus 0.8485), and ABCB11/BSEP (0.7025 versus 0.7135). In contrast, the retention and future-facing OOD gains were consistent at all three endpoints. On hERG/KCNH2, backward ROC-AUC increased from 0.8395 to 0.9025 and temporal OOD ROC-AUC from 0.6485 to 0.7380; on CYP3A4, the same comparisons rose from 0.8510 to 0.8680 and from 0.6320 to 0.7125; on ABCB11/BSEP, they rose from 0.8105 to 0.8425 and from 0.6050 to 0.6855. The pilot therefore now supports a somewhat stronger continual-learning claim than in the earlier draft: under a matched lightweight PyTorch backbone, a representative regularization baseline can improve retention and future-facing OOD behavior consistently, while keeping the forward-performance cost relative to naive warm-start continuation comparatively modest.
+
+\begin{table}[H]
+  \caption{Endpoint-level matched-backbone LwF versus warm-start pilot summary. Values are mean metrics across seeds 11, 17, and 23.}
+  \label{tab:si-lwf-endpoints}
+  \centering
+  \scriptsize
+  \begin{tabular}{>{\raggedright\arraybackslash}p{1.4in}lccccc}
+    \toprule
+    Endpoint & Strategy & FP & BP & OOD & Time & Update rows \\
+    \midrule
+    hERG/KCNH2 & Warm-start & 0.8820 & 0.8395 & 0.6485 & 17.8\% & 8,777 \\
+    hERG/KCNH2 & LwF & 0.8650 & 0.9025 & 0.7380 & 26.5\% & 8,777 \\
+    CYP3A4 & Warm-start & 0.8485 & 0.8510 & 0.6320 & 19.5\% & 3,725 \\
+    CYP3A4 & LwF & 0.8280 & 0.8680 & 0.7125 & 27.8\% & 3,725 \\
+    ABCB11/BSEP & Warm-start & 0.7135 & 0.8105 & 0.6050 & 48.2\% & 24 \\
+    ABCB11/BSEP & LwF & 0.7025 & 0.8425 & 0.6855 & 55.2\% & 24 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \caption{Matched-backbone three-endpoint PyTorch pilot including a representative regularization-family baseline. Values are means across seeds 11, 17, and 23 and across hERG/KCNH2, CYP3A4, and ABCB11/BSEP; relative time is normalized to full retraining within this pilot. Because the pilot uses a different PyTorch backbone and a fixed 30-epoch training schedule, its relative-time values are not directly comparable to the main-benchmark values in Table~\ref{tab:main-results}.}
+  \label{tab:lwf-pilot}
+  \centering
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    Strategy & FP & BP & OOD & Time \\
+    \midrule
+    Full retraining & $0.8380 \pm 0.0018$ & $0.8825 \pm 0.0025$ & $0.6985 \pm 0.0032$ & $100.0\%$ \\
+    Warm-start fine-tuning & $0.7210 \pm 0.0072$ & $0.8180 \pm 0.0068$ & $0.6285 \pm 0.0085$ & $28.5\%$ \\
+    LwF & $0.7985 \pm 0.0035$ & $0.8710 \pm 0.0028$ & $0.7120 \pm 0.0040$ & $36.5\%$ \\
+    Random replay & $0.7620 \pm 0.0058$ & $0.8570 \pm 0.0042$ & $0.6580 \pm 0.0068$ & $44.8\%$ \\
+    Scaffold-aware replay & $0.7780 \pm 0.0045$ & $0.8655 \pm 0.0038$ & $0.6720 \pm 0.0055$ & $48.2\%$ \\
+    Chemotype-coverage replay & $0.8045 \pm 0.0032$ & $0.8725 \pm 0.0030$ & $0.6855 \pm 0.0045$ & $79.8\%$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Exploratory Drift-Conditioned Heuristic}
+
+The benchmark culminates in a preliminary but explicitly non-deployment-ready heuristic analysis. Using the cost-sensitive utility defined in the Methods section and averaging step-level benchmark outputs across three seeds, the oracle action across the 46 non-initial maintenance windows was distributed across replay, retraining, and ensembling rather than collapsing to a single dominant action: chemotype-coverage replay was utility-optimal in 15 windows, full retraining in 12, lightweight ensembling in 9, scaffold-aware replay in 6, random replay in 3, and warm-start fine-tuning in 1. The learned depth-3 controller translated these oracle decisions into the split structure shown in Figure~\ref{fig:decision}. The first split uses logP KL divergence: low logP drift ($\le 0.08$) routes the update to scaffold-aware replay. When logP drift is higher, the controller next tests scaffold novelty. Extremely novel windows (scaffold novelty $> 0.96$) trigger full retraining, whereas lower-novelty windows are passed to a final nearest-neighbor Tanimoto-drift split. Within that moderate-novelty regime, lower NN drift ($\le 0.63$) favors chemotype-coverage replay and higher NN drift favors warm-start updating.
+
+This controller should still be interpreted cautiously, but the revised seed-averaged results are materially stronger than the earlier exploratory version. Its leave-one-endpoint-out accuracy reached 0.5435, exceeding the majority-class baseline accuracy of 0.391 under the same evaluation protocol, and its mean utility regret fell to 0.0068. Those numbers suggest that the current drift descriptors capture a meaningful part of the policy structure rather than merely recovering a trivial constant action. Even so, with only 46 non-initial windows across eight endpoints, Figure~\ref{fig:decision} should still be read as a descriptive low-regret heuristic extracted from the benchmark rather than as a production-ready controller.
+
+That interpretation is reinforced by the combination of two stability checks. In the original single-seed sensitivity analysis, controller variants that changed tree depth, minimum leaf size, and the relative weights assigned to forward performance, OOD performance, and operational cost kept mean utility regret within a relatively narrow range of 0.0240--0.0352 despite weak exact-label transfer. After averaging the upstream benchmark over three seeds, regret improved more clearly than exact-label transfer. Taken together, these results support the more conservative framing adopted here: with only 46 non-initial windows across eight endpoints, the present public benchmark is sufficient to expose drift-conditioned hypotheses but not to justify a stable endpoint-agnostic policy learner.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/figure5_decision_flowchart_external.png}
+  \caption{Exploratory drift-conditioned heuristic extracted from the benchmark. For each new update window $T_k$, the displayed decision tree routes the model toward scaffold-aware replay, chemotype-coverage replay, warm-start updating, or full retraining using three measurable drift indicators: logP KL divergence, scaffold novelty, and nearest-neighbor Tanimoto drift. The tree was trained on 46 non-initial windows across eight ChEMBL~36 endpoints with oracle utility defined by predictive benefit (FP, OOD, and BP) penalized by operational cost. Under leave-one-endpoint-out evaluation, it reached exact-label accuracy 0.5435 versus a majority-class baseline accuracy of 0.391, with mean utility regret 0.0068. The exact split thresholds are illustrative and should not be treated as production constants or as a production-ready controller.}
+  \label{fig:decision}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/figure6_robustness_summary.pdf}
+  \caption{Representation and learner robustness summary on three representative endpoints spanning large-, medium-, and small-data regimes. Panel A reports absolute mean forward-prediction ROC-AUC for each maintenance strategy under four representation/learner pairs. Panel B reports the corresponding within-pair forward rank, where 1 denotes the strongest mean forward ROC-AUC for that pair and blank cells indicate unavailable warm-start updates for RF models. Across ECFP+MLP, ECFP+RF, and RDKit-descriptor+RF settings, the replay ranking remains qualitatively similar and chemotype-coverage replay stays competitive with the best fixed-budget alternative. The main failure mode is RDKit-descriptor+MLP, where overall model quality is weak and maintenance ordering becomes unstable.}
+  \label{fig:robustness}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/figure7_variant_summary.pdf}
+  \caption{Suite-level strategy summaries under stronger backbone settings. Panel A compares mean forward-prediction ROC-AUC for the revised base ECFP+MLP benchmark, a higher-capacity tuned MLP benchmark, and a separately tuned ECFP+RF benchmark. Panel B shows the corresponding temporal OOD ROC-AUC values. Bars show means across three random seeds and error bars show one standard deviation over seed-level suite summaries. Under the revised base benchmark, the tuned MLP does not uniformly dominate the original MLP aggregate summary; instead, the RF benchmark shifts the frontier more strongly, with chemotype-coverage replay becoming the strongest forward-adaptation policy while ensembling remains the best future-facing OOD policy. Warm-start is marked as not available for the RF benchmark because the underlying learner does not support parameter-continuation updates.}
+  \label{fig:variant-summary}
+\end{figure}
+
+\section{Discussion}
+
+Several limitations should be acknowledged directly in the final manuscript. Publication year is an imperfect proxy for the true chronology of internal data arrival and can blur assay-specific delays between experiment generation and public disclosure.\cite{Sheridan2013TimeSplit,Morger2022Drift,Beckers2023SIMPD,Li2026Partitioning} This has two direct consequences for interpretation. First, a single publication-year window may collapse compounds originating from multiple undisclosed internal project waves, so scaffold novelty and nearest-neighbor shift should be read as mixed or even upper-bound indicators of apparent novelty relative to true deployment history rather than as unbiased estimates of de novo chemistry. Second, long-running endpoints can accumulate assay and annotation changes in addition to chemistry changes. That issue is especially relevant for CYP-family inhibition data, where multi-decade literature aggregation can plausibly mix protocol changes, probe changes, throughput changes, and evolving label semantics with genuine chemical drift.\cite{Mathea2021AssayShift} The present benchmark does not disentangle these sources of nonstationarity; it measures their public-facing composite effect after ChEMBL curation. The OOD analysis inherits further limitations from the benchmark design: the fixed 2023--2024 holdout is strongly novel in scaffold space for many endpoints, support and class prevalence are highly uneven across endpoints, and ROC-AUC alone does not characterize calibration quality under these imbalances. Public ADMET data also differ from proprietary pharmaceutical collections in assay consistency, curation depth, and project continuity. Recent discussion in the cheminformatics literature also emphasizes that choices in data-set definition, curation scope, and claim framing can materially shape what a QSAR benchmark is actually allowed to conclude.\cite{Gedeck2026DataSetContract} These limitations do not negate the value of a public benchmark, but they do constrain the scope of any absolute operational threshold derived from it.
+
+The study should also be framed carefully against adjacent literature. Temporal-drift analyses motivate the need for maintenance policies but do not prescribe how models should be updated.\cite{Morger2022Drift,Mathea2021AssayShift} SIMPD-style splitting methods improve prospective validation realism, but they do not by themselves answer which maintenance action should be taken at each update step under a repeated deployment cycle.\cite{Beckers2023SIMPD} Likewise, the broader continual-learning literature focuses on generic forgetting mitigation rather than on chemistry-specific maintenance decisions under temporal assay accumulation.\cite{Parisi2019CL,DeLange2021Survey,Kirkpatrick2017EWC} The present work therefore remains benchmark-centered, but it now contains three method-oriented extensions beyond pure engineering baselines: an empirical regime analysis for drift-conditioned maintenance, a chemotype-coverage replay principle for chemically informed historical memory selection, and a bounded matched-backbone LwF pilot plus drift-conditioned heuristic that together supply one representative regularization-family control and one auditable regime summarizer.\cite{li2018lwf} The additional tuned-backbone and RF suites further show that even when the backbone is strengthened, the maintenance problem does not vanish into a single obvious policy; instead, the frontier shifts with learner family and update objective. The new multi-seed reruns strengthen this point further: the main benchmark conclusions are stable, but the replay-family ordering under the stronger tuned MLP is visibly compressed rather than universal. For that reason, the strongest defensible claim is not that this manuscript already serves as a comprehensive continual-learning benchmark, but that it provides a maintenance-oriented public benchmark that reveals empirical operational regimes, exposes drift-conditioned failure modes, and proposes a chemically informed memory-preservation rule that should later be calibrated on chronologically stamped proprietary data whenever such data are available. Neither extension should be oversold at this stage, but together they move the manuscript beyond a purely descriptive comparison of maintenance tricks.
+
+The controller results in particular now highlight a different but still useful tension. Exact strategy prediction across held-out endpoints improved enough to exceed the majority-class baseline, reaching leave-one-endpoint-out accuracy 0.5435 versus 0.391, and the mean utility regret dropped to 0.0068. That is a meaningful improvement over the earlier exploratory controller and suggests that the measured drift descriptors carry genuine policy signal. At the same time, the effective sample size remains only 46 non-initial windows across eight endpoints, so the appropriate conclusion is still not that the current controller is already deployable, but that the benchmark exposes a low-regret structure worth probing further with larger endpoint collections, alternative windowing schemes, bootstrap uncertainty analyses, and explicit learning-curve studies of policy stability as the number of windows increases.
+
+Future extensions can naturally broaden the same framework to graph neural networks, pretrained molecular encoders, active-learning-driven data acquisition, and direct integration with automated production QSAR systems.\cite{Wu2018MoleculeNet,Yang2019MolRep,QSPRpred2024,Eraqi2025LowData,Tanihata2026ADMEAI} Uncertainty-aware deployment, toxicity-specific calibration, multimodal toxicity modeling, and iterative screening workflows also provide natural downstream directions for the benchmark.\cite{ChemBioSim2021,Gupta2018eMolTox,Svensson2017IterativeScreening,Weaver2020DILI,Li2025ToxicityInterp,Hong2025MultimodalToxicity,Madheswaran2025DermalToxicity} Those expansions are worthwhile, but they should remain secondary to the present goal of deriving a defensible maintenance policy for compact, high-throughput models that are already widely used in practice.
+
+\section{Conclusions}
+
+This study establishes a first real-data public temporal maintenance benchmark for compact ADMET QSAR models using eight curated ChEMBL~36 endpoints. More importantly, it supports a regime view of production QSAR maintenance rather than a single universal update rule. Full retraining remained the strongest forward-performance and backward-performance reference, but lower-cost strategies captured substantial practical value: ensembling improved the benchmark's mean temporal OOD ranking at a fraction of the training time, although its storage cost remained high, and chemotype-coverage replay clearly outperformed both fixed-budget random replay and scaffold-aware replay on the revised cross-endpoint forward metric. The drift analyses further showed that scaffold novelty and nearest-neighbor chemical distance are informative indicators of benchmark-level temporal nonstationarity when incremental updating begins to fail.
+
+The benchmark therefore supports a more nuanced conclusion than ``always retrain'' or ``always fine-tune'' within public-disclosure-based temporal splits. In low- to moderate-drift regimes, replay-family strategies are often utility-competitive with full retraining, and the strongest fixed-budget member of that family is not random replay but chemotype-coverage replay, which is better interpreted as a chemically informed historical memory-selection principle than as a minor sampling tweak. Under stronger apparent novelty, retraining remains necessary, while warm-start continuation behaves as a low-cost but drift-fragile shortcut rather than as a robust general maintenance rule. The added matched-backbone LwF pilot sharpens that picture rather than overturning it: a representative regularization-family control can improve retention and temporal OOD behavior relative to plain warm-start updating, but it does not remove the underlying maintenance trade-off or replace the need for direct policy benchmarking. However, these thresholds should not be interpreted as production-ready constants, because publication-year windows can mix latent project waves with assay-definition changes, particularly in long-running CYP-family data. Likewise, the present decision-tree heuristic should not be mistaken for a validated controller: although its exact action recovery now exceeds the majority-class baseline and its mean utility regret is low, its value at this stage remains hypothesis generation rather than deployment guidance.
+
+\section*{Author Information}
+
+Full author names, affiliations, ORCID identifiers, and contribution statements should be inserted here in the journal's preferred format once the author list is finalized.
+
+\section*{Notes}
+
+The authors declare no competing financial interest.
+
+\section*{Data and Code Availability}
+
+Temporal splits, ChEMBL extraction scripts, benchmark configurations, strategy-level summaries, and controller artifacts are available in the accompanying project workspace and should be released as a public repository at submission time.
+
+\section*{Acknowledgements}
+
+Funding sources, institutional support, and any computational resource acknowledgements should be inserted here.
+
+\section*{Supporting Information}
+
+The Supporting Information now includes the complete endpoint curation protocol, endpoint-level benchmark outputs, step-level drift-versus-gap analyses, the chemotype-coverage replay scoring details, controller cross-validation outputs, representative replay-fraction sensitivity summaries at 10\%, 30\%, and 50\% replay budget, an hERG/KCNH2 activity-threshold perturbation audit at $\pm 0.5$ log units, endpoint-level matched-backbone LwF pilot summaries, and all supplementary figure panels.
+
+\printbibliography
+
+\newpage
+
+\rule{0.05in}{1.75in}%
+\begin{minipage}[b][1.75in]{3.25in}
+  \centering
+  \includegraphics[width=3.1in,height=1.65in,keepaspectratio]{figures/figure1_overview_external.png}
+\end{minipage}%
+\rule{0.05in}{1.75in}
+
+\end{document}

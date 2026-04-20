@@ -1,0 +1,9 @@
+{
+  "suite_manifest": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\manifests\\multiseed_smoke_runs.json",
+  "output_dir": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\analysis\\multiseed_smoke",
+  "num_runs": 2,
+  "num_seeds": 2,
+  "num_endpoints": 1,
+  "num_rows_seed_endpoint_strategy_summary": 12,
+  "num_rows_seed_endpoint_step_summary": 24
+}

@@ -1,0 +1,2 @@
+endpoint	best_t0_cv_roc_auc	best_fold_scores	hidden_layer_sizes	alpha	learning_rate_init	max_iter	tuned_config_path	run_dir
+abcb11_bsep_inhibition	0.7755605741242597	[0.7624390243902439, 0.7963414634146342, 0.7679012345679013]	[128, 64]	0.0001	0.001	150	E:\单细胞+持续学习\qsar-maintenance-benchmark\results\analysis\tuned_full_retrain\configs\abcb11_bsep_inhibition.json	E:\单细胞+持续学习\qsar-maintenance-benchmark\results\analysis\tuned_full_retrain\runs\20260415-221525-abcb11_bsep_inhibition-tuned-full-retrain

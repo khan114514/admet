@@ -1,0 +1,9 @@
+{
+  "suite_manifest": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\manifests\\latest_torch_lwf_pilot_runs.json",
+  "output_dir": "E:\\\u5355\u7ec6\u80de+\u6301\u7eed\u5b66\u4e60\\qsar-maintenance-benchmark\\results\\analysis\\torch_lwf_pilot_multiseed",
+  "num_runs": 9,
+  "num_seeds": 3,
+  "num_endpoints": 3,
+  "num_rows_seed_endpoint_strategy_summary": 54,
+  "num_rows_seed_endpoint_step_summary": 360
+}
